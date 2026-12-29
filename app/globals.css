@@ -1,50 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 @import "tailwindcss";
+@import "./styles/loupe.css";
 
-html {
-    scroll-behavior: smooth;
-}
-
-@font-face {
-    font-family: "Temp";
-    src: url("/fonts/DuplicateSans.woff") format("woff");
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: "Temp", serif;
-    font-weight: 900;
-    font-style: normal;
-}
-
-.ds {
-    font-family: "Temp", serif;
-    font-style: normal;
-}
-.temp {
-    font-family: "Instrument Serif", serif;
-    font-weight: 400;
-    /*font-style: italic;*/
-}
-
-.sub {
-    font-family: "Mona Sans", sans-serif;
-}
-
-:root {
-    --primary-color: #0457f3;
-    --black-color: #2d2c2c;
-}
-/* globals.css */
-.scrollbar-hidden::-webkit-scrollbar {
-    display: none;
-}
-.scrollbar-hidden {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+/* Loupe tokens as Tailwind utilities, e.g. bg-loupe-blue */
+@theme inline {
+  --color-loupe-blue: var(--blue);
+  --color-loupe-ice: var(--ice);
+  --color-loupe-deep: var(--deep);
+  --color-loupe-spark: var(--spark);
+  --font-sans: var(--font-oscar), Arial, sans-serif;
 }
