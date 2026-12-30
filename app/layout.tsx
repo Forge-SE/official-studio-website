@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { FloatingNav } from "./components/loupe/FloatingNav";
 import { SiteFooter } from "./components/loupe/SiteFooter";
@@ -48,6 +49,7 @@ export default function RootLayout({
         <FloatingNav />
         {children}
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );
