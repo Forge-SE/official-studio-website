@@ -1,25 +1,38 @@
 import type { Metadata } from "next";
-import { Mona_Sans } from "next/font/google";
-import "./globals.css";
-import { Cohort2Banner } from "./components/Cohort2-Banner";
-import { Navbar } from "./components/layout/Navbar";
-import { Footer } from "./components/layout/Footer";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
+import { FloatingNav } from "./components/loupe/FloatingNav";
+import { SiteFooter } from "./components/loupe/SiteFooter";
+import { SiteIntro } from "./components/loupe/SiteIntro";
+import { PageTransitionListener } from "./components/loupe/TransitionLink";
+import { SITE_URL } from "@/lib/site";
 
-const geistSans = Mona_Sans({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const oscar = localFont({
+  variable: "--font-oscar",
+  src: [
+    { path: "./fonts/oscar-Regular.woff2", weight: "400" },
+    { path: "./fonts/oscar-Medium.woff2", weight: "500" },
+    { path: "./fonts/oscar-SemiBold.woff2", weight: "600" },
+    { path: "./fonts/oscar-Bold.woff2", weight: "700" },
+  ],
 });
 
 export const metadata: Metadata = {
-  title: "Forge Studios | Building world-class digital products",
-  description:
-    "We are a team of passionate engineers and desginers who are dedicated to creating innovative and user-centric digital products that solve real-world problems.",
-  icons: {
-    icon: "/Logo-Blue.svg",
-    shortcut: "/Logo-Blue.svg",
-    apple: "/Logo-Blue.svg",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Loupe Studios | Obsessively built at every layer",
+    template: "%s | Loupe Studios",
   },
+  description:
+    "Loupe is a design engineering studio. We design and build digital products for startups, with the same care on the surface and underneath.",
+  openGraph: {
+    type: "website",
+    siteName: "Loupe Studios",
+  },
+  twitter: { card: "summary_large_image" },
+  // Stops browsers rewriting contact details into links before React loads.
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export default function RootLayout({
@@ -27,13 +40,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Browser extensions often add attributes to <html> and <body>.
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable}  antialiased`}>
-        <Cohort2Banner />
-        <Navbar />
+    <html lang="en" className={oscar.variable} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <SiteIntro />
+        <PageTransitionListener />
+        <FloatingNav />
         {children}
-        <Footer />
+        <SiteFooter />
         <Analytics />
       </body>
     </html>
