@@ -29,7 +29,7 @@ export function ArcTiles({ rows, angles }: ArcTilesProps) {
       if (entry.isIntersecting) {
         timer = setInterval(
           () => turn(Math.floor(Math.random() * angles.length)),
-          700,
+          2600,
         );
       }
     });

@@ -1,5 +1,6 @@
 // Options and rules shared by the forms and the routes that receive them.
 import * as Yup from "yup";
+import { OPEN_ROLES } from "./roles";
 
 export const PROJECT_TYPES = [
   "Web app",
@@ -27,7 +28,6 @@ export const TIMELINES = [
   "3 to 6 months",
   "No rush",
 ];
-export const ROLES = ["Product Engineer", "Design Engineer", "Graphic Designer"];
 
 const name = Yup.string()
   .trim()
@@ -61,8 +61,10 @@ export const projectSchema = Yup.object({
 
 export const careersSchema = Yup.object({
   role: Yup.string()
-    .oneOf(ROLES, "Please choose a role")
-    .required("Please choose a role"),
+    .required("Please choose a role")
+    .test("open-role", "That role isn’t open right now", (value) =>
+      OPEN_ROLES.some(({ title }) => title === value),
+    ),
   fullName: name,
   email,
   portfolio: shortText,

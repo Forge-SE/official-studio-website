@@ -27,7 +27,7 @@ type TransitionLinkProps = Omit<
   "href"
 > & { href: string };
 
-/** A Next link that zooms into the next page where the browser supports it. */
+/** A Next link that fades to the next page where the browser supports it. */
 export function TransitionLink({
   href,
   onClick,

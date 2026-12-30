@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { ButtonLink } from "../loupe/ButtonLink";
 import { Photo } from "../loupe/Photo";
 import { SiteHeader } from "../loupe/SiteHeader";
-import { zoomFrames } from "../loupe/zoomFrames";
 import { drawDial } from "./drawDial";
+import { glide, heroZoom } from "./heroZoom";
 
 const STOPS = ["Loupe", "Our people", "One team", "The unseen parts"];
 const LAST = STOPS.length - 1;
@@ -35,33 +35,48 @@ export function ZoomOpening() {
     const buttons = [...labelRow.querySelectorAll("button")];
     let queued = 0;
     let mounted = true;
+    let shown: number | null = null;
+    let lastTime = 0;
 
-    const draw = () => {
+    const target = () => {
+      const progress =
+        clamp((window.scrollY - root.offsetTop) / scrollRange(root), 1) * LAST;
+      const stop = Math.min(LAST - 1, Math.floor(progress));
+      // Rest at each stop, then glide into the next one.
+      return stop + glide(clamp((progress - stop - 0.12) / 0.76, 1));
+    };
+
+    const draw = (time = performance.now()) => {
       queued = 0;
       if (!mounted) return;
 
       const above = Math.max(0, root.offsetTop - window.scrollY);
       stageElement.style.height = `calc(100svh - ${above}px)`;
 
-      const progress =
-        clamp((window.scrollY - root.offsetTop) / scrollRange(root), 1) * LAST;
-      const stop = Math.min(LAST - 1, Math.floor(progress));
-      // Rest at each stop, then ease into the next one.
-      const travel = clamp((progress - stop - 0.16) / 0.7, 1);
-      const position = stop + travel * travel * (3 - 2 * travel);
+      // Trail the scroll slightly, so wheel steps don't show as jumps.
+      const goal = target();
+      const elapsed = Math.min(200, Math.max(0, time - lastTime));
+      lastTime = time;
+      const position: number =
+        shown === null || Math.abs(goal - shown) < 0.0005
+          ? goal
+          : shown + (goal - shown) * (1 - Math.exp(-elapsed / 110));
+      shown = position;
 
-      zoomFrames(frames, position);
+      heroZoom(frames, position);
       drawDial(dial, buttons, position);
+      if (position !== goal) queueDraw();
     };
 
     const queueDraw = () => {
-      queued ||= requestAnimationFrame(draw);
+      if (queued) return;
+      queued = requestAnimationFrame(draw);
     };
 
     window.addEventListener("scroll", queueDraw, { passive: true });
     window.addEventListener("resize", queueDraw);
     draw();
-    document.fonts.ready.then(draw);
+    document.fonts.ready.then(queueDraw);
 
     return () => {
       mounted = false;
@@ -100,8 +115,8 @@ export function ZoomOpening() {
             </p>
             <div className="button-row">
               <ButtonLink href="/start">Start a project</ButtonLink>
-              <ButtonLink href="/work" tone="outline">
-                See the work
+              <ButtonLink href="/services" tone="outline">
+                See our services
               </ButtonLink>
             </div>
           </div>
@@ -146,7 +161,7 @@ export function ZoomOpening() {
               </button>
             ))}
           </nav>
-          <a href="#work">Skip</a>
+          <a href="#layers">Skip</a>
         </div>
       </div>
     </div>

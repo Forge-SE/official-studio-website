@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ClosingSection } from "../components/loupe/ClosingSection";
 import { Faq } from "../components/loupe/Faq";
-import { Icon, LensRing } from "../components/loupe/Icons";
+import { Icon } from "../components/loupe/Icons";
+import { Photo } from "../components/loupe/Photo";
 import { SectionHead } from "../components/loupe/SectionHead";
 import { SiteHeader } from "../components/loupe/SiteHeader";
 import { DesignBuildHeadline } from "../components/services/DesignBuildHeadline";
@@ -15,7 +16,6 @@ export const metadata: Metadata = {
 const SERVICES = [
   {
     id: "design",
-    tone: "tone-ice",
     title: "Product design",
     lead: "Work out what it should be.",
     items: [
@@ -27,7 +27,6 @@ const SERVICES = [
   },
   {
     id: "engineering",
-    tone: "tone-deep",
     title: "Product engineering",
     lead: "Build it so it lasts.",
     items: [
@@ -39,7 +38,6 @@ const SERVICES = [
   },
   {
     id: "hands",
-    tone: "tone-spark",
     title: "Extra hands",
     lead: "Add people who care.",
     items: [
@@ -49,22 +47,10 @@ const SERVICES = [
   },
   {
     id: "review",
-    tone: "tone-blue",
     title: "Technical review",
     lead: "Find out what you’re standing on.",
     items: ["A written review", "Fixes, in the order we’d do them"],
   },
-];
-
-const TOOLS = [
-  "Figma",
-  "TypeScript",
-  "React",
-  "React Native",
-  "GraphQL",
-  "MongoDB",
-  "Google Cloud",
-  "Mapbox",
 ];
 
 const STEPS = [
@@ -145,44 +131,36 @@ const QUESTIONS = [
 export default function ServicesPage() {
   return (
     <main>
-      <section className="page-hero">
+      <section className="page-hero services-hero">
         <SiteHeader />
         <DesignBuildHeadline />
         <p className="lead">
           Hire us for the whole product, one stubborn part of it, or a second
           pair of eyes.
         </p>
+        <div className="hero-photo">
+          <Photo name="two" sizes="(max-width: 760px) 86vw, 48vw" priority />
+        </div>
       </section>
 
-      <div className="service-grid">
-        {SERVICES.map(({ id, tone, title, lead, items }, index) => (
-          <section key={id} id={id} className={tone}>
-            <div className="focus-ring" data-active={index}>
-              <LensRing />
-            </div>
+      <div className="service-list">
+        {SERVICES.map(({ id, title, lead, items }) => (
+          <section key={id} id={id}>
             <h2>{title}</h2>
-            <p className="service-lead">{lead}</p>
-            <ul>
-              {items.map((item) => (
-                <li key={item}>
-                  <Icon name="check" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <div>
+              <p>{lead}</p>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>
+                    <Icon name="check" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         ))}
       </div>
-
-      <section className="tools-panel">
-        <h2>What we build with</h2>
-        <p>Tools we know well enough to argue about.</p>
-        <ul>
-          {TOOLS.map((tool) => (
-            <li key={tool}>{tool}</li>
-          ))}
-        </ul>
-      </section>
 
       <SectionHead title="How a project runs" />
       <div className="project-steps">

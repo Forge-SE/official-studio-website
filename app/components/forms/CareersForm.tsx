@@ -1,14 +1,17 @@
 "use client";
 
-import { careersSchema, ROLES } from "@/lib/forms";
+import { careersSchema } from "@/lib/forms";
+import { OPEN_ROLES } from "@/lib/roles";
 import { Field, SubmitRow } from "./Field";
 import { useSubmitForm } from "./useSubmitForm";
+
+const ROLE_TITLES = OPEN_ROLES.map(({ title }) => title);
 
 export function CareersForm() {
   const { formik, status } = useSubmitForm({
     endpoint: "/api/careers",
     initialValues: {
-      role: ROLES[0],
+      role: ROLE_TITLES[0],
       fullName: "",
       email: "",
       portfolio: "",
@@ -21,7 +24,7 @@ export function CareersForm() {
 
   return (
     <form onSubmit={formik.handleSubmit} noValidate>
-      <Field formik={formik} name="role" label="Role" options={ROLES} />
+      <Field formik={formik} name="role" label="Role" options={ROLE_TITLES} />
       <Field
         formik={formik}
         name="fullName"

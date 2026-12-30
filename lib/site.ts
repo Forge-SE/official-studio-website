@@ -21,10 +21,9 @@ export const SOCIAL_LINKS = [
 ];
 
 export const NAV_LINKS = [
-  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Fellowship", href: "/fellowship" },
-  { label: "About", href: "/about" },
 ];
 
 export const CAREERS_LINK = { label: "Careers", href: "/careers" };

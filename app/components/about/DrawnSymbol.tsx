@@ -1,4 +1,4 @@
-import { SYMBOL_PATH } from "../loupe/brand-paths";
+import { SYMBOL_LINE, SYMBOL_PATH } from "../loupe/brand-paths";
 
 /** The symbol draws itself, like one continuous line. */
 export function DrawnSymbol() {
@@ -18,7 +18,7 @@ export function DrawnSymbol() {
           height="180"
         >
           <path
-            d="M-28 -71V-88A28 28 0 0 1 28 -88V0A28 28 0 0 0 56 28H70A28 28 0 0 0 70 -28H0A28 28 0 0 1 -28 -56V-65"
+            d={SYMBOL_LINE}
             pathLength="1"
             fill="none"
             stroke="#fff"

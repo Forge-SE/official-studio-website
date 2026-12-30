@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OPEN_ROLES } from "@/lib/roles";
 import { LocalClock } from "../components/careers/LocalClock";
 import { CareersForm } from "../components/forms/CareersForm";
 import { ButtonLink } from "../components/loupe/ButtonLink";
@@ -10,7 +11,7 @@ import { SiteHeader } from "../components/loupe/SiteHeader";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Open roles at Loupe Studios for product engineers, design engineers and graphic designers. We’re a small, remote team that cares how things are made.",
+    "What it’s like to work at Loupe Studios, and any roles we have open. We’re a small, remote team that cares how things are made.",
 };
 
 const OFFICES = [
@@ -19,28 +20,7 @@ const OFFICES = [
   { place: "Texas", timeZone: "America/Chicago" },
 ];
 
-// Titles must match ROLES in lib/forms.ts, which the application form uses.
-const OPEN_ROLES = [
-  {
-    title: "Product Engineer",
-    summary: "Build whole features for web and mobile.",
-    work: "Turn a product question into working code. Work with GraphQL APIs. Help decide how the system fits together.",
-    needs:
-      "React and TypeScript. GraphQL, ideally Apollo. Comfort with REST and backend code. React Native or Google Cloud is a plus.",
-  },
-  {
-    title: "Design Engineer",
-    summary: "Make interfaces that feel as good as they look.",
-    work: "Build in React and React Native. Look after motion, spacing and the design system.",
-    needs: "React, Figma, and an eye that catches a two-pixel gap.",
-  },
-  {
-    title: "Graphic Designer",
-    summary: "Give the brand its everyday life.",
-    work: "Design social posts, presentations and launch visuals.",
-    needs: "Photoshop and Illustrator, and work you can walk us through.",
-  },
-];
+const isHiring = OPEN_ROLES.length > 0;
 
 export default function CareersPage() {
   return (
@@ -56,7 +36,7 @@ export default function CareersPage() {
           We’re a small, remote team that cares how things are made. If you’ve
           ever fixed something nobody asked you to fix, you’ll like it here.
         </p>
-        <ButtonLink href="#roles">See open roles</ButtonLink>
+        {isHiring && <ButtonLink href="#roles">See open roles</ButtonLink>}
         <div className="clocks">
           {OFFICES.map(({ place, timeZone }) => (
             <div key={place}>
@@ -88,38 +68,47 @@ export default function CareersPage() {
         ]}
       />
 
-      <SectionHead id="roles" title="Open roles">
-        All three are internships, currently unpaid, and remote.
-      </SectionHead>
-      <div className="roles">
-        {OPEN_ROLES.map(({ title, summary, work, needs }, index) => (
-          <details key={title} open={index === 0}>
-            <summary>
-              <h3>{title}</h3>
-              <span>{summary}</span>
-              <Icon name="plus" />
-            </summary>
-            <div>
-              <p>
-                <b>You’ll do</b>
-                {work}
-              </p>
-              <p>
-                <b>You’ll need</b>
-                {needs}
-              </p>
-              <ButtonLink href="#apply" tone="blue">
-                Apply
-              </ButtonLink>
-            </div>
-          </details>
-        ))}
-      </div>
+      {isHiring ? (
+        <>
+          <SectionHead id="roles" title="Open roles">
+            These are internships, currently unpaid, and remote.
+          </SectionHead>
+          <div className="roles">
+            {OPEN_ROLES.map(({ title, summary, work, needs }, index) => (
+              <details key={title} open={index === 0}>
+                <summary>
+                  <h3>{title}</h3>
+                  <span>{summary}</span>
+                  <Icon name="plus" />
+                </summary>
+                <div>
+                  <p>
+                    <b>You’ll do</b>
+                    {work}
+                  </p>
+                  <p>
+                    <b>You’ll need</b>
+                    {needs}
+                  </p>
+                  <ButtonLink href="#apply" tone="blue">
+                    Apply
+                  </ButtonLink>
+                </div>
+              </details>
+            ))}
+          </div>
 
-      <section className="form-panel" id="apply">
-        <h2>Show us something you made</h2>
-        <CareersForm />
-      </section>
+          <section className="form-panel" id="apply">
+            <h2>Show us something you made</h2>
+            <CareersForm />
+          </section>
+        </>
+      ) : (
+        <SectionHead id="roles" title="No open roles right now">
+          We’re not hiring at the moment. When that changes, we’ll list the
+          roles here.
+        </SectionHead>
+      )}
     </main>
   );
 }

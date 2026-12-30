@@ -68,18 +68,3 @@ export function Icon({ name }: { name: IconName }) {
     </svg>
   );
 }
-
-const QUARTER_RING = "M0 -98 A98 98 0 0 1 98 0 L66 0 A66 66 0 0 0 0 -66 Z";
-
-/** The four-part lens ring. A parent's data-active decides how it sits. */
-export function LensRing() {
-  return (
-    <svg viewBox="-110 -110 220 220" aria-hidden="true">
-      {[0, 1, 2, 3].map((quarter) => (
-        <g key={quarter} transform={`rotate(${45 + quarter * 90})`}>
-          <path className={`ring-${quarter}`} d={QUARTER_RING} />
-        </g>
-      ))}
-    </svg>
-  );
-}

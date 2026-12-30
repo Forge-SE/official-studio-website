@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { FloatingNav } from "./components/loupe/FloatingNav";
 import { SiteFooter } from "./components/loupe/SiteFooter";
+import { SiteIntro } from "./components/loupe/SiteIntro";
 import { PageTransitionListener } from "./components/loupe/TransitionLink";
 import { SITE_URL } from "@/lib/site";
 
@@ -29,6 +30,8 @@ export const metadata: Metadata = {
     siteName: "Loupe Studios",
   },
   twitter: { card: "summary_large_image" },
+  // Stops browsers rewriting contact details into links before React loads.
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export default function RootLayout({
@@ -36,9 +39,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Browser extensions often add attributes to <html> and <body>.
   return (
-    <html lang="en" className={oscar.variable}>
-      <body>
+    <html lang="en" className={oscar.variable} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <SiteIntro />
         <PageTransitionListener />
         <FloatingNav />
         {children}

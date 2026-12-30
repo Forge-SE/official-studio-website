@@ -1,9 +1,9 @@
-import { FocusPull } from "./components/home/FocusPull";
+import { BuildLayers } from "./components/home/BuildLayers";
 import { LayerQuestions } from "./components/home/LayerQuestions";
-import { OrderLayers } from "./components/home/OrderLayers";
+import { ProductCarousel } from "./components/home/ProductCarousel";
+import { ServiceFinder } from "./components/home/ServiceFinder";
 import { ZoomOpening } from "./components/home/ZoomOpening";
 import { ButtonLink } from "./components/loupe/ButtonLink";
-import { CaseCards } from "./components/loupe/CaseCards";
 import { ClosingSection } from "./components/loupe/ClosingSection";
 import { LoupeLogo } from "./components/loupe/Logo";
 import { Photo } from "./components/loupe/Photo";
@@ -23,33 +23,21 @@ export default function Home() {
         id="layers"
         title={
           <>
-            One order,
+            One tap,
             <br />
             four layers down.
           </>
         }
       >
-        The same care goes into every layer. Here’s what that looks like for a
-        single restaurant order.
+        The same care goes into every layer. Here’s what that looks like when
+        someone creates an account.
       </SectionHead>
-      <OrderLayers />
+      <BuildLayers />
       <p className="another-layer">There’s always another layer.</p>
 
-      <SectionHead
-        id="work"
-        title={
-          <>
-            Hold it up
-            <br />
-            to the light.
-          </>
-        }
-      >
-        Three case studies, opened up so you can see the decisions inside.
-      </SectionHead>
-      <CaseCards />
+      <ProductCarousel />
 
-      <FocusPull />
+      <ServiceFinder />
 
       <SectionHead
         title={

@@ -10,8 +10,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
 
-  const current = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
+  const current = (href: string) => (href === pathname ? "page" : undefined);
 
   return (
     <header className="site-header">
