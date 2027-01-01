@@ -1762,21 +1762,10 @@ footer {
     top: 10px;
   }
 
-  .project-steps,
-  .quartet,
-  .fellowship-facts,
-  .project-steps {
-    align-items: stretch;
-  }
-
   .fellowship-facts > img {
     grid-column: 1/-1;
-    grid-row: span 1;
+    grid-row: auto;
     height: 80vw;
-  }
-
-  .fellowship-facts {
-    grid-auto-rows: minmax(42vw, auto);
   }
 
   .quartet,
@@ -1835,19 +1824,6 @@ footer {
   .fellowship-card ul {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer-grid .footer-line {
-    grid-column: 1/-1;
-  }
-
-  .footer-grid > div,
-  .footer-grid address {
-    grid-column: 1/-1;
   }
 
   .small-print {
@@ -1972,19 +1948,6 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .layer-questions,
-  .dates {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .layer-questions section {
-    min-height: 360px;
-  }
-
-  .layer-questions li {
-    font-size: 16px;
-  }
-
   .closing {
     min-height: 640px;
   }
@@ -2036,14 +1999,6 @@ footer {
     height: 70vw;
   }
 
-  .clocks {
-    gap: 8px;
-  }
-
-  .clocks div {
-    padding: 14px;
-  }
-
   .design-build .design-side {
     -webkit-text-stroke-width: 1.2px;
   }
@@ -2070,14 +2025,6 @@ footer {
 
   .closing-copy {
     padding-bottom: 36px;
-  }
-
-  .layer-questions h3 {
-    padding-top: 28px;
-  }
-
-  .layer-questions section {
-    padding: 18px 16px;
   }
 
   .needs {
@@ -2555,11 +2502,17 @@ b {
 
 @media (max-width: 760px) {
   .value-cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .value-cards h3 {
-    font-size: 20px;
+  .value-cards li {
+    flex-direction: row;
+    aspect-ratio: 2;
+  }
+
+  .value-cards svg {
+    flex: none;
+    width: 42%;
   }
 }
 
@@ -2798,5 +2751,75 @@ b {
 @media (max-width: 760px) {
   .products-track li {
     flex-basis: 78%;
+  }
+}
+
+/* Phones: every grid is one column */
+@media (max-width: 760px) {
+  .project-steps,
+  .fellowship-facts,
+  .quartet,
+  .layer-questions,
+  .dates,
+  .clocks,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .project-steps section:nth-child(n),
+  .layer-questions section,
+  .layer-questions ul,
+  .dates div {
+    min-height: 0;
+  }
+
+  .project-steps section,
+  .dates div,
+  .fellowship-facts .fact {
+    justify-content: flex-start;
+    gap: 10px;
+    padding-top: 24px;
+    padding-bottom: 26px;
+  }
+
+  /* The first two steps share a colour */
+  .project-steps section:nth-child(2) {
+    border-top: 1.5px solid #0a155026;
+  }
+
+  .fact-pattern {
+    display: none;
+  }
+
+  .quartet {
+    gap: 28px;
+  }
+
+  .quartet .icon {
+    margin-bottom: 16px;
+  }
+
+  .clocks div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .layer-questions section {
+    padding-top: 28px;
+    padding-bottom: 20px;
+  }
+
+  .layer-questions .icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .layer-questions h3 {
+    margin: 0 0 16px;
+    padding-top: 18px;
   }
 }
